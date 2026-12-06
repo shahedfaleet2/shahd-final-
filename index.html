@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي المسارات الذكي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-right">
+            <h1 class="brand-title">محاكي المسارات الذكي</h1>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="page-simulation">المحاكاة</button>
+                <button class="nav-btn" data-target="page-algorithms">الخوارزميات</button>
+                <button class="nav-btn" data-target="page-history">سجل المحاكاة</button>
+            </nav>
+        </div>
+        <div class="nav-left">
+            <span class="badge">Frontend Project</span>
+            <span class="brand-sub">محاكي المسارات الذكي</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+      <section id="page-simulation" class="page active">
+            <div class="sim-layout">
+-              <aside class="sidebar">
+                    <h2 class="sidebar-title">محاكي المسارات الذكي</h2>
+                    <div class="control-group">
+                        <label for="algo-select">اختيار الخوارزمية</label>
+                        <select id="algo-select">
+                            <option value="dijkstra">Dijkstra (بحسب الأوزان)</option>
+                            <option value="astar">A* Search (الذكية)</option>
+                            <option value="bfs">BFS (البحث بالعرض)</option>
+                            <option value="dfs">DFS (البحث بالعمق)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="brush-select">اختيار الفرشاة</label>
+                        <select id="brush-select">
+                            <option value="wall">جدار مغلق</option>
+                            <option value="weight">وزن 5 (أرجواني)</option>
+                            <option value="start">نقطة البداية (أخضر)</option>
+                            <option value="end">نقطة النهاية (أحمر)</option>
+                            <option value="erase">ممحاة</option>
+                        </select>
+                    </div>
+                    <div class="actions">
+                        <button id="btn-maze" class="btn">متاهة عشوائية</button>
+                        <button id="btn-run" class="btn btn-primary">تشغيل</button>
+                        <button id="btn-clear-path" class="btn">مسح المسار</button>
+                        <button id="btn-reset" class="btn">إعادة ضبط</button>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item"><span class="box start"></span> نقطة البداية (أخضر)</div>
+                        <div class="legend-item"><span class="box end"></span> نقطة النهاية (أحمر)</div>
+                        <div class="legend-item"><span class="box wall"></span> جدار (رمادي داكن)</div>
+                        <div class="legend-item"><span class="box weight"></span> وزن 5 (أرجواني)</div>
+                        <div class="legend-item"><span class="box visited"></span> تمت زيارتها (سماوي)</div>
+                        <div class="legend-item"><span class="box path"></span> أقصر مسار (أصفر)</div>
+                    </div>
+                </aside>
+
+                <div class="workspace">
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span>سرعة المحاكاة:</span>
+                            <input type="range" id="speed-slider" min="1" max="50" value="35">
+                        </div>
+                        <div class="stat-item">
+                            <span>الوقت المنقضي:</span>
+                            <strong id="stat-time">00:00:00</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>تكلفة المسار:</span>
+                            <strong id="stat-cost">0</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>العقد التي تمت زيارتها:</span>
+                            <strong id="stat-visited">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="grid-wrapper">
+                        <div id="grid" class="grid"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="page-algorithms" class="page">
+            <div class="content-box">
+                <h2>دليل خوارزميات إيجاد المسار</h2>
+                <p class="subtitle">تعرف على كيفية عمل كل خوارزمية في المحاكي والفرق بينها في الأداء ودقة المسار.</p>
+                
+                <div class="algo-cards">
+                    <div class="card">
+                        <h3>1. خوارزمية Dijkstra (ديكسترا)</h3>
+                        <span class="tag weighted">تدعم الأوزان</span>
+                        <span class="tag optimal">تضمن أقصر مسار</span>
+                        <p>تُعد الأب الروحي لخوارزميات إيجاد المسار. تستكشف العقد الأقرب أولاً بناءً على التكلفة التراكمية، مما يجعلها مثالية عند وجود مناطق ذات وزن مرتفع (تكلفة 5).</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>2. خوارزمية A* (A-Star)</h3>
+                        <span class="tag weighted">تدعم الأوزان</span>
+                        <span class="tag optimal">تضمن أقصر مسار</span>
+                        <p>تُعتبر من أذكى وأسرع الخوارزميات؛ لأنها تستخدم دالة تقديرية (Heuristic) لحساب المسافة المتبقية نحو الهدف، فتتجه مباشرة نحو نقطة النهاية دون هدر.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>3. البحث بالعرض أولاً (BFS)</h3>
+                        <span class="tag unweighted">لا تدعم الأوزان</span>
+                        <span class="tag optimal">أقصر مسار (بدون أوزان)</span>
+                        <p>تنتشر بشكل متساوٍ في جميع الاتجاهات على شكل موجات. تضمن إيجاد أقصر مسار من حيث عدد الخطوات، لكنها تتجاهل الأوزان (المربعات الأرجوانية).</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>4. البحث بالعمق أولاً (DFS)</h3>
+                        <span class="tag unweighted">لا تدعم الأوزان</span>
+                        <span class="tag not-optimal">لا تضمن أقصر مسار</span>
+                        <p>تندفع في اتجاه واحد حتى تصطدم بجدار أو نهاية الشبكة ثم تتراجع. غير مناسبة لإيجاد أقصر مسار، ولكنها مفيدة جداً في توليد المتاهات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-history" class="page">
+            <div class="content-box">
+                <div class="history-header">
+                    <div>
+                        <h2>سجل المحاكاة</h2>
+                        <p class="subtitle">يتم تسجيل نتائج كل عملية تشغيل تلقائياً لمقارنة أداء الخوارزميات.</p>
+                    </div>
+                    <button id="btn-clear-history" class="btn btn-danger">مسح السجل</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الخوارزمية</th>
+                                <th>العقد التي تمت زيارتها</th>
+                                <th>تكلفة المسار</th>
+                                <th>الوقت المنقضي</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <tr class="empty-row">
+                                <td colspan="6">لا توجد عمليات محاكاة مسجلة بعد. قم بتشغيل المحاكاة أولاً!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
